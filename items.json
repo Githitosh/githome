@@ -1,0 +1,122 @@
+{
+  "account": "Githitosh",
+  "items": [
+    {
+      "key": 1,
+      "id": "event",
+      "name": "イベント予定帳",
+      "desc": "Xの投稿からライブ・イベントの予定を読み取り、端末の中に予定帳を作るページ",
+      "url": "https://githitosh.github.io/event/",
+      "repo": "https://github.com/Githitosh/event",
+      "word": "予定帳",
+      "lines": ["推しのXから、", "ライブの予定を", "自動で予定帳に"],
+      "theme": "stage",
+      "fill": "#FF6FC8",
+      "edge": "#2A0030"
+    },
+    {
+      "key": 2,
+      "id": "ekibus",
+      "name": "駅・バス時刻",
+      "desc": "登録した区間だけ、これからの電車・バスの時刻を一覧で表示するページ",
+      "url": "https://githitosh.github.io/ekibus/",
+      "repo": "https://github.com/Githitosh/ekibus",
+      "word": "時刻",
+      "lines": ["駅もバスも、", "次の時刻を", "ひと目で確認"],
+      "theme": "station",
+      "fill": "#FFB000",
+      "edge": "#101418"
+    },
+    {
+      "key": 3,
+      "id": "news_data",
+      "name": "News Shorts",
+      "desc": "ニュースをショート動画で再生するプレイヤー（設定とXのリンク付き）",
+      "url": "https://githitosh.github.io/news_data/",
+      "repo": "https://github.com/Githitosh/news_data",
+      "word": "ニュース",
+      "lines": ["今日のニュースを、", "ショート動画で", "（News Shorts）"],
+      "theme": "breaking",
+      "fill": "#FFFFFF",
+      "edge": "#8A0010"
+    },
+    {
+      "key": 4,
+      "id": "news_movies",
+      "name": "news_movies",
+      "desc": "Xに載せるニュース動画の置き場（動画の中にURL入り）",
+      "url": "https://githitosh.github.io/news_movies/",
+      "repo": "https://github.com/Githitosh/news_movies",
+      "word": "置き場",
+      "lines": ["Xに載せる、", "ニュース動画の", "置き場（URL入り）"],
+      "theme": "frames",
+      "fill": "#5CE1FF",
+      "edge": "#04213A"
+    },
+    {
+      "key": 5,
+      "id": "test",
+      "name": "Humor clips",
+      "desc": "1本約3.2秒のユーモア動画、50本の見本",
+      "url": "https://githitosh.github.io/test/",
+      "repo": "https://github.com/Githitosh/test",
+      "word": "3.2秒",
+      "lines": ["ユーモア動画、", "1本3.2秒", "（50本の見本）"],
+      "theme": "confetti",
+      "fill": "#C6FF3A",
+      "edge": "#123000"
+    },
+    {
+      "key": 6,
+      "id": "reply-news",
+      "name": "Reply News",
+      "desc": "Xの投稿とリプライを3枚のカードにする動画ページ（いまは休止中）",
+      "url": "https://githitosh.github.io/reply-news/",
+      "repo": "https://github.com/Githitosh/reply-news",
+      "word": "リプライ",
+      "lines": ["投稿とリプライを、", "3枚のカードに", "（いまは休止中）"],
+      "theme": "bubbles",
+      "fill": "#FF9A3C",
+      "edge": "#2A1200"
+    },
+    {
+      "key": 7,
+      "id": "coin1",
+      "name": "bitFlyer bot",
+      "desc": "bitFlyerの公式APIだけを使う売買プログラム（Python標準ライブラリのみ）",
+      "url": "https://github.com/Githitosh/coin1",
+      "repo": "",
+      "word": "公式API",
+      "lines": ["公式APIだけで、", "自作の売買bot", "（bitFlyer用）"],
+      "theme": "chart",
+      "fill": "#FFD23F",
+      "edge": "#1C1400"
+    },
+    {
+      "key": 8,
+      "id": "xpost",
+      "name": "xpost",
+      "desc": "Xに出す動画と本文の記録（投稿済み・投稿待ち）",
+      "url": "https://github.com/Githitosh/xpost",
+      "repo": "",
+      "word": "記録",
+      "lines": ["Xに出す動画と", "本文の記録", "（済み・投稿待ち）"],
+      "theme": "cards",
+      "fill": "#D6B4FF",
+      "edge": "#1E0A3C"
+    },
+    {
+      "key": 9,
+      "id": "app_event",
+      "name": "イベント予定帳 アプリ版",
+      "desc": "イベント予定帳をオフラインで動くアプリにしたもの（開発は中止）",
+      "url": "https://github.com/Githitosh/app_event",
+      "repo": "",
+      "word": "アプリ版",
+      "lines": ["イベント予定帳の", "アプリ版", "（開発は中止）"],
+      "theme": "phone",
+      "fill": "#6CFFC4",
+      "edge": "#002A1C"
+    }
+  ]
+}
