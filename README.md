@@ -1,26 +1,28 @@
-作成日時：2026-12-10 11:15（日本時間）／更新日時：2026-12-10 13:20（日本時間）
+作成日時：2026-12-10 11:15（日本時間）／更新日時：2026-12-10 13:32（日本時間）
 
 # githome — X・SNS アプリの紹介
 
 Githito のイベント予定帳と、GitHub で公開されている X・SNS のアプリ8つを、3.2秒の紹介動画でテンキーのように 3×3 に並べたページです。
-動画かその下のリンクを押すと、そのページが開きます。キーボードの 1〜9 でも選べます。
+動画か名前を押すと、そのアプリのホームページが開きます。GitHub のページは動画の下に小さく書いています。キーボードの 1〜9 でも選べます。
 
 **サイト：https://githitosh.github.io/githome/**
 （初回だけ、リポジトリの Settings → Pages で「Deploy from a branch」「main」「/ (root)」を選んで保存してください）
 
 ## 並び
 
-| キー | アプリ | 使うSNS | リンク |
-|---|---|---|---|
-| 1 | イベント予定帳（Githito 作） | X | https://githitosh.github.io/event/ |
-| 2 | Postiz（予約投稿） | X・Bluesky・Mastodon など | https://github.com/gitroomhq/postiz-app |
-| 3 | X のおすすめアルゴリズム | X | https://github.com/xai-org/x-algorithm |
-| 4 | Bluesky 公式アプリ | Bluesky | https://github.com/bluesky-social/social-app |
-| 5 | Klearsky | Bluesky | https://github.com/mimonelu/klearsky |
-| 6 | Misskey | Misskey（ActivityPub） | https://github.com/misskey-dev/misskey |
-| 7 | Mastodon | Mastodon（ActivityPub） | https://github.com/mastodon/mastodon |
-| 8 | Phanpy | Mastodon | https://github.com/cheeaun/phanpy |
-| 9 | Ice Cubes | Mastodon | https://github.com/Dimillian/IceCubesApp |
+| キー | アプリ | 使うSNS | ホームページ（画面を押すと開く） | GitHub |
+|---|---|---|---|---|
+| 1 | イベント予定帳（Githito 作） | X | https://githitosh.github.io/event/ | Githitosh/event |
+| 2 | Postiz（予約投稿） | X・Bluesky・Mastodon など | https://postiz.com/ | gitroomhq/postiz-app |
+| 3 | X のおすすめアルゴリズム | X | https://x.com/ | xai-org/x-algorithm |
+| 4 | Bluesky 公式アプリ | Bluesky | https://bsky.app/ | bluesky-social/social-app |
+| 5 | Klearsky | Bluesky | https://klearsky.pages.dev/ | mimonelu/klearsky |
+| 6 | Misskey | Misskey（ActivityPub） | https://misskey-hub.net/ | misskey-dev/misskey |
+| 7 | Mastodon | Mastodon（ActivityPub） | https://joinmastodon.org/ | mastodon/mastodon |
+| 8 | Phanpy | Mastodon | https://phanpy.social/ | cheeaun/phanpy |
+| 9 | Ice Cubes | Mastodon | App Store（専用のホームページがないため） | Dimillian/IceCubesApp |
+
+3 は公開されたコードで専用のページがないため、X のホームページに飛びます。
 
 2〜9 は Githito が作ったものではありません。説明は 2026-12-10 時点の各リポジトリと公式サイトの紹介をもとにしています。
 どれも各SNSが公開している仕組み（公式の API やプロトコル）を使うもの、または X 自身が公開したコードを選びました。
@@ -34,7 +36,7 @@ Githito のイベント予定帳と、GitHub で公開されている X・SNS �
 
 ## 入れ替え・作り直し
 
-1. `items.json` を書き換える（`word` がカット1のことば、`lines` が3行、`fill`・`edge` が文字と縁の色、`theme` が背景、`owner` が動画の下に出す GitHub の名前、`site` が公式サイト）。
+1. `items.json` を書き換える（`word` がカット1のことば、`lines` が3行、`fill`・`edge` が文字と縁の色、`theme` が背景、`url` がホームページ（画面を押すと開く・動画の下に出す URL）、`repo` が GitHub、`owner` が動画に出す GitHub の名前、`short` がテンキーに出す短い名前）。
 2. 動画：`python3 tools/make_videos.py`（1本だけなら `python3 tools/make_videos.py postiz`）
 3. ページ：`python3 tools/build_page.py`
 

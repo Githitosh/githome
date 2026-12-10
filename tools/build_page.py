@@ -9,33 +9,29 @@ now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 stamp = now.strftime("%Y-%m-%d %H:%M")
 
 
-def label(url):
-    """リンクの表示名：Pages は「event/」、GitHub のリポジトリは「coin1」。"""
-    if "github.io/" in url:
-        return url.split("github.io/", 1)[1]
-    return url.rstrip("/").rsplit("/", 1)[1]
+def gh(url):
+    """GitHub の表示名：「owner/repo」。"""
+    return url.split("github.com/", 1)[1].rstrip("/")
 
 
 cells, rows = [], []
 for it in data["items"]:
     n = f"{it['key']:02d}-{it['id']}"
     e = html.escape
+    # 画面と名前はホームページへ。GitHub は下に小さく。
     cells.append(f"""    <li class="key" style="--c:{it['fill']}">
-      <a class="screen" href="{e(it['url'])}" aria-label="{it['key']}. {e(it['name'])}を開く">
+      <a class="screen" href="{e(it['url'])}" aria-label="{it['key']}. {e(it['name'])}のホームページを開く">
         <video src="videos/{n}.mp4" poster="videos/{n}.jpg" muted loop playsinline autoplay preload="auto"></video>
         <span class="num" aria-hidden="true">{it['key']}</span>
       </a>
-      <a class="link" href="{e(it['url'])}" data-key="{it['key']}" title="{e(it['desc'])}">{e(label(it['url']))}<span aria-hidden="true"> ↗</span></a>
-      <p class="name">{e(it['name'])}</p>
+      <a class="link" href="{e(it['url'])}" data-key="{it['key']}" title="{e(it['desc'])}">{e(it.get('short', it['name']))}<span aria-hidden="true"> ↗</span></a>
+      <a class="gh" href="{e(it['repo'])}">GitHub: {e(gh(it['repo']))}</a>
     </li>""")
-    code = f' ・ <a href="{e(it["repo"])}">コード</a>' if it.get("repo") else ""
-    if it.get("site"):
-        sname = "App Store" if "apps.apple.com" in it["site"] else "公式サイト"
-        code += f' ・ <a href="{e(it["site"])}">{sname}</a>'
     rows.append(f"""    <li style="--c:{it['fill']}"><span class="n">{it['key']}</span><div>
       <a class="t" href="{e(it['url'])}">{e(it['name'])}</a>
       <p>{e(it['desc'])}</p>
-      <p class="u"><a href="{e(it['url'])}">{e(it['url'])}</a>{code} ・ <a href="videos/1080/{n}.mp4" download>紹介動画（1080×1920）</a></p>
+      <p class="u"><a href="{e(it['url'])}">{e(it['url'])}</a></p>
+      <p class="u">GitHub: <a href="{e(it['repo'])}">{e(it['repo'])}</a> ・ <a href="videos/1080/{n}.mp4" download>紹介動画（1080×1920）</a></p>
     </div></li>""")
 
 page = f"""<!doctype html>
@@ -86,8 +82,9 @@ page = f"""<!doctype html>
   .link {{ display: block; margin-top: 5px; color: var(--c); font-weight: 700; font-size: 13px; line-height: 1.35;
            text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
   .link:hover, .link:focus-visible {{ text-decoration: underline; }}
-  .name {{ margin: 1px 0 0; font-size: 11px; line-height: 1.35; color: var(--mute);
-           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .gh {{ display: block; margin-top: 1px; font-size: 10px; line-height: 1.4; color: var(--mute); text-decoration: none;
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .gh:hover, .gh:focus-visible {{ text-decoration: underline; }}
   section, footer {{ max-width: 760px; margin: 0 auto; padding: 0 4px; }}
   section h2 {{ font-size: 16px; margin: 28px 0 4px; }}
   .lead {{ margin: 0 0 6px; color: var(--mute); font-size: 13px; }}
@@ -108,7 +105,7 @@ page = f"""<!doctype html>
     .screen {{ border-radius: 7px; }}
     .num {{ top: 4px; right: 4px; min-width: 18px; height: 18px; font-size: 11px; line-height: 16px; border-radius: 5px; padding: 0 3px; }}
     .link {{ font-size: 12px; margin-top: 4px; }}
-    .name {{ font-size: 10px; }}
+    .gh {{ font-size: 9px; }}
   }}
   @media (prefers-reduced-motion: reduce) {{ .key {{ transition: none; }} }}
 </style>
@@ -125,8 +122,8 @@ page = f"""<!doctype html>
 </main>
 <section>
   <h2>アプリの一覧</h2>
-  <p class="lead">1 は Githito のイベント予定帳（X の投稿から予定を作るページ）。2〜9 は GitHub で公開されている、X や SNS を使うアプリです。動画かリンクを押すと、そのページが開きます。キーボードの 1〜9 でも選べます。</p>
-  <p class="lead">2〜9 の説明は {data['checked']} 時点の各リポジトリと公式サイトの紹介をもとにしています。どれも Githito が作ったものではありません。</p>
+  <p class="lead">1 は Githito のイベント予定帳（X の投稿から予定を作るページ）。2〜9 は GitHub で公開されている、X や SNS を使うアプリです。動画か名前を押すと、そのアプリのホームページが開きます（GitHub のページは下の小さなリンクから）。キーボードの 1〜9 でも選べます。</p>
+  <p class="lead">2〜9 の説明は {data['checked']} 時点の各リポジトリと公式サイトの紹介をもとにしています。3 は公開されたコードなので、X のホームページに飛びます。9 は専用のホームページがないため App Store に飛びます。どれも Githito が作ったものではありません。</p>
   <ul class="list">
 {chr(10).join(rows)}
   </ul>
