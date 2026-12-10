@@ -345,9 +345,195 @@ def bg_phone(rnd):
     return b
 
 
+def glow_at(b, box, col, a, blur):
+    g = layer(); ImageDraw.Draw(g).ellipse(box, fill=rgba(col, a)); paste(b, g, blur)
+
+
+def bg_schedule(rnd):
+    """予約投稿：カレンダーのますに投稿の札、時計。"""
+    b = to_img(vgrad([(0, "#0A0722"), (0.5, "#2A1A66"), (1, "#08061C")])).convert("RGBA")
+    glow_at(b, [120, 560, 960, 1420], "#7A4DFF", 90, 140)
+    lay = layer(); d = ImageDraw.Draw(lay)
+    x0, y0, x1, y1 = 90, 300, 990, 1560
+    d.rounded_rectangle([x0, y0, x1, y1], 34, fill=rgba("#1A1240", 200), outline=rgba("#CDBBFF", 120), width=6)
+    d.rounded_rectangle([x0, y0, x1, y0 + 110], 34, fill=rgba("#3B2A8A", 200))
+    cw, ch = (x1 - x0 - 40) / 7, (y1 - y0 - 150) / 6
+    chips = ["#FFC94D", "#7FD4FF", "#FF8AB8", "#9DFF8A", "#FFFFFF"]
+    for r_ in range(6):
+        for c in range(7):
+            cx, cy = x0 + 20 + c * cw, y0 + 130 + r_ * ch
+            d.rounded_rectangle([cx + 4, cy + 4, cx + cw - 4, cy + ch - 4], 12, outline=rgba("#CDBBFF", 55), width=3)
+            for k in range(rnd.choice([0, 0, 1, 1, 2, 3])):
+                d.rounded_rectangle([cx + 14, cy + 22 + k * 40, cx + cw - 14, cy + 50 + k * 40], 8,
+                                    fill=rgba(rnd.choice(chips), 170))
+    paste(b, lay, 1.5)
+    lay = layer(); d = ImageDraw.Draw(lay)
+    cx, cy, r = 880, 250, 95
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=rgba("#120C30", 230), outline=rgba("#FFC94D", 220), width=10)
+    d.line([(cx, cy), (cx, cy - 62)], fill=rgba("#FFC94D", 230), width=10)
+    d.line([(cx, cy), (cx + 48, cy + 20)], fill=rgba("#FFC94D", 230), width=10)
+    paste(b, lay, 1)
+    return b
+
+
+def bg_network(rnd):
+    """おすすめの選び方：多くの候補が段を通って少しに絞られる。"""
+    b = to_img(vgrad([(0, "#000000"), (0.5, "#0A1220"), (1, "#000000")])).convert("RGBA")
+    glow_at(b, [100, 600, 980, 1400], "#1D6CFF", 80, 150)
+    sizes = [26, 18, 12, 7, 3]
+    ys = [280, 620, 960, 1300, 1600]
+    layers_ = []
+    for n, y in zip(sizes, ys):
+        xs = np.linspace(80, W - 80, n) if n > 1 else [W / 2]
+        layers_.append([(x + rnd.uniform(-10, 10), y + rnd.uniform(-25, 25)) for x in xs])
+    lay = layer(); d = ImageDraw.Draw(lay)
+    for la, lb in zip(layers_[:-1], layers_[1:]):
+        for p in la:
+            for q in rnd.sample(lb, min(len(lb), 3)):
+                d.line([p, q], fill=(200, 220, 255, 46), width=2)
+    for i, la in enumerate(layers_):
+        r = 8 + i * 6
+        for (x, y) in la:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(235, 240, 255, 200 if i else 140))
+    paste(b, lay, 1)
+    g = layer(); d = ImageDraw.Draw(g)
+    for (x, y) in layers_[-1]:
+        d.ellipse([x - 60, y - 60, x + 60, y + 60], fill=rgba("#5AA0FF", 120))
+    paste(b, g, 24)
+    return b
+
+
+def bg_sky(rnd):
+    """空と雲。"""
+    b = to_img(vgrad([(0, "#0B3E8A"), (0.45, "#3C8BE8"), (0.8, "#8CC8FF"), (1, "#3C7AC8")])).convert("RGBA")
+    glow_at(b, [600, 120, 1180, 700], "#FFF6C8", 120, 90)
+    for blur, n, sc, a in [(18, 7, 1.6, 120), (6, 9, 1.0, 190)]:
+        lay = layer(); d = ImageDraw.Draw(lay)
+        for _ in range(n):
+            cx, cy = rnd.uniform(-100, W + 100), rnd.uniform(250, 1750)
+            for k in range(6):
+                rx = rnd.uniform(70, 150) * sc; ry = rx * rnd.uniform(0.55, 0.8)
+                ox, oy = rnd.uniform(-150, 150) * sc, rnd.uniform(-30, 30) * sc
+                d.ellipse([cx + ox - rx, cy + oy - ry, cx + ox + rx, cy + oy + ry], fill=(255, 255, 255, a))
+        paste(b, lay, blur)
+    return b
+
+
+def bg_columns(rnd):
+    """ブラウザで何列も並べて読む画面。"""
+    b = to_img(vgrad([(0, "#02121A"), (0.5, "#08303F"), (1, "#020D13")])).convert("RGBA")
+    glow_at(b, [80, 560, 1000, 1440], "#1FB8E8", 80, 140)
+    lay = layer(); d = ImageDraw.Draw(lay)
+    for c in range(5):
+        x = -80 + c * 270
+        d.rounded_rectangle([x, 120, x + 250, 1880], 24, fill=rgba("#0C3A4C", 150), outline=rgba("#7FE3FF", 90), width=4)
+        d.rounded_rectangle([x + 16, 140, x + 234, 196], 12, fill=rgba("#7FE3FF", 70))
+        y = 220
+        while y < 1800:
+            h_ = rnd.uniform(120, 230)
+            d.ellipse([x + 18, y + 10, x + 62, y + 54], fill=rgba("#BDF1FF", 120))
+            for k in range(int((h_ - 30) // 34)):
+                d.rectangle([x + 76, y + 16 + k * 34, x + 76 + rnd.uniform(0.4, 1) * 150, y + 30 + k * 34],
+                            fill=rgba("#BDF1FF", 70))
+            d.line([(x + 14, y + h_), (x + 236, y + h_)], fill=rgba("#7FE3FF", 40), width=2)
+            y += h_ + 14
+    lay = lay.rotate(6, resample=Image.BICUBIC, center=(W / 2, H / 2))
+    paste(b, lay, 1.8)
+    return b
+
+
+def heart(d, cx, cy, s, fill):
+    d.ellipse([cx - s, cy - s * 0.6, cx, cy + s * 0.4], fill=fill)
+    d.ellipse([cx, cy - s * 0.6, cx + s, cy + s * 0.4], fill=fill)
+    d.polygon([(cx - s * 0.98, cy), (cx + s * 0.98, cy), (cx, cy + s * 1.05)], fill=fill)
+
+
+def star(d, cx, cy, s, fill):
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5
+        rr = s if i % 2 == 0 else s * 0.45
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    d.polygon(pts, fill=fill)
+
+
+def bg_reactions(rnd):
+    """投稿に付くリアクションの札が浮かぶ。"""
+    b = to_img(vgrad([(0, "#041003"), (0.5, "#12320A"), (1, "#030B02")])).convert("RGBA")
+    glow_at(b, [100, 600, 980, 1400], "#86C41A", 90, 140)
+    for blur, n, sc in [(6, 14, 1.5), (1.2, 24, 1.0)]:
+        lay = layer(); d = ImageDraw.Draw(lay)
+        for _ in range(n):
+            x, y = rnd.uniform(-40, W - 140), rnd.uniform(150, 1800)
+            w_, h_ = 150 * sc, 64 * sc
+            col = rnd.choice(["#B6F23A", "#FFD84D", "#FF7AA8", "#7FD8FF"])
+            d.rounded_rectangle([x, y, x + w_, y + h_], h_ / 2, fill=rgba("#0E2608", 190), outline=rgba(col, 200), width=4)
+            ic = rnd.random()
+            if ic < 0.4:
+                heart(d, x + h_ * 0.55, y + h_ * 0.45, h_ * 0.3, rgba("#FF7AA8", 230))
+            elif ic < 0.75:
+                star(d, x + h_ * 0.55, y + h_ * 0.5, h_ * 0.34, rgba("#FFD84D", 230))
+            else:
+                d.ellipse([x + h_ * 0.25, y + h_ * 0.2, x + h_ * 0.85, y + h_ * 0.8], fill=rgba("#7FD8FF", 230))
+            for k in range(rnd.choice([1, 2])):
+                d.rectangle([x + h_ * 1.05 + k * 26 * sc, y + h_ * 0.3, x + h_ * 1.05 + k * 26 * sc + 16 * sc, y + h_ * 0.7],
+                            fill=rgba("#E8FFD0", 200))
+        paste(b, lay, blur)
+    return b
+
+
+def bg_federation(rnd):
+    """いくつものサーバーが線でつながる。"""
+    b = to_img(vgrad([(0, "#08061C"), (0.5, "#241C66"), (1, "#060415")])).convert("RGBA")
+    glow_at(b, [100, 560, 980, 1440], "#6364FF", 100, 150)
+    nodes = []
+    for r_ in range(6):
+        for c in range(4):
+            if rnd.random() < 0.8:
+                nodes.append((130 + c * 273 + rnd.uniform(-70, 70), 300 + r_ * 270 + rnd.uniform(-80, 80)))
+    lay = layer(); d = ImageDraw.Draw(lay)
+    for i, p in enumerate(nodes):
+        near = sorted(nodes, key=lambda q: (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2)[1:4]
+        for q in near:
+            d.line([p, q], fill=rgba("#C3BEFF", 70), width=4)
+            t = rnd.uniform(0.2, 0.8)
+            mx, my = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+            d.ellipse([mx - 7, my - 7, mx + 7, my + 7], fill=rgba("#FFFFFF", 200))
+    for (x, y) in nodes:
+        s = rnd.uniform(46, 70)
+        d.rounded_rectangle([x - s, y - s * 0.75, x + s, y + s * 0.75], 16, fill=rgba("#1C1650", 230),
+                            outline=rgba("#C3BEFF", 200), width=5)
+        for k in range(3):
+            d.rectangle([x - s * 0.6, y - s * 0.45 + k * s * 0.35, x + s * 0.6, y - s * 0.3 + k * s * 0.35],
+                        fill=rgba("#8E88FF", 150))
+    paste(b, lay, 1.5)
+    return b
+
+
+def bg_ice(rnd):
+    """氷の粒と、真ん中に縦長の画面。"""
+    b = to_img(vgrad([(0, "#02121C"), (0.5, "#0A4660"), (1, "#020F17")])).convert("RGBA")
+    glow_at(b, [120, 560, 960, 1420], "#4FD8FF", 90, 150)
+    for blur, n, size in [(7, 9, (150, 240)), (1.5, 12, (70, 140))]:
+        lay = layer()
+        for _ in range(n):
+            s = int(rnd.uniform(*size))
+            cube = Image.new("RGBA", (s + 20, s + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(cube)
+            d.rounded_rectangle([10, 10, s + 10, s + 10], s // 5, fill=rgba("#BFF6FF", 50), outline=rgba("#E8FCFF", 170), width=5)
+            d.line([(10 + s * 0.2, 10 + s * 0.25), (10 + s * 0.5, 10 + s * 0.15)], fill=rgba("#FFFFFF", 200), width=7)
+            cube = cube.rotate(rnd.uniform(0, 90), expand=True, resample=Image.BICUBIC)
+            lay.alpha_composite(cube, (int(rnd.uniform(-60, W - s)), int(rnd.uniform(120, H - s - 100))))
+        paste(b, lay, blur)
+    lay = layer(); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([300, 380, 780, 1500], 70, outline=rgba("#BFF6FF", 130), width=10)
+    paste(b, lay, 2)
+    return b
+
+
 THEMES = {"stage": bg_stage, "station": bg_station, "breaking": bg_breaking, "frames": bg_frames,
           "confetti": bg_confetti, "bubbles": bg_bubbles, "chart": bg_chart, "cards": bg_cards,
-          "phone": bg_phone}
+          "phone": bg_phone, "schedule": bg_schedule, "network": bg_network, "sky": bg_sky,
+          "columns": bg_columns, "reactions": bg_reactions, "federation": bg_federation, "ice": bg_ice}
 
 
 def finish_bg(img):
@@ -422,7 +608,8 @@ def draw_frame_text(img, item):
     d = ImageDraw.Draw(img)
     d.text((110, 196), f"{item['name']} / githito", font=font(F_SERIF, 30), fill=(240, 240, 240), anchor="ls")
     d.line([(110, 236), (970, 236)], fill=(235, 235, 235), width=2)
-    d.text((110, 1704), "GitHub @Githitosh", font=font(F_SERIF, 30), fill=(235, 235, 235), anchor="ls")
+    d.text((110, 1704), f"GitHub @{item.get('owner', 'Githitosh')}", font=font(F_SERIF, 30),
+           fill=(235, 235, 235), anchor="ls")
     url = item["url"]
     size = 46
     while font(F_BOLD, size).getlength(url) > 860 and size > 26:

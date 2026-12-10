@@ -29,6 +29,9 @@ for it in data["items"]:
       <p class="name">{e(it['name'])}</p>
     </li>""")
     code = f' ・ <a href="{e(it["repo"])}">コード</a>' if it.get("repo") else ""
+    if it.get("site"):
+        sname = "App Store" if "apps.apple.com" in it["site"] else "公式サイト"
+        code += f' ・ <a href="{e(it["site"])}">{sname}</a>'
     rows.append(f"""    <li style="--c:{it['fill']}"><span class="n">{it['key']}</span><div>
       <a class="t" href="{e(it['url'])}">{e(it['name'])}</a>
       <p>{e(it['desc'])}</p>
@@ -40,11 +43,11 @@ page = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>githome — Githito のページ集</title>
-<meta name="description" content="GitHub で公開している Githito のページ（event/ など）を、3.2秒の紹介動画で9つ並べたページです。">
+<title>githome — X・SNS アプリの紹介</title>
+<meta name="description" content="Githito のイベント予定帳と、GitHub で公開されている X・SNS のアプリ8つを、3.2秒の紹介動画で9つ並べたページです。">
 <meta name="theme-color" content="#0B0C10">
-<meta property="og:title" content="githome — Githito のページ集">
-<meta property="og:description" content="GitHub で公開しているページを、3.2秒の紹介動画で9つ並べたページ">
+<meta property="og:title" content="githome — X・SNS アプリの紹介">
+<meta property="og:description" content="イベント予定帳と、X・SNS のオープンソースアプリを3.2秒の動画で9つ">
 <meta property="og:image" content="https://githitosh.github.io/githome/videos/01-event.jpg">
 <style>
   :root {{ color-scheme: dark; --bg:#0B0C10; --panel:#15171D; --line:#2A2D36; --text:#F2F2F4; --mute:#9A9DA8;
@@ -113,16 +116,17 @@ page = f"""<!doctype html>
 <body>
 <header>
   <p class="stamp">更新日時：{stamp}（日本時間）</p>
-  <h1>githome<small>Githito のページ集</small></h1>
+  <h1>githome<small>X・SNS アプリの紹介</small></h1>
 </header>
 <main>
-  <ol class="pad" aria-label="9つのページ（テンキーの並び）">
+  <ol class="pad" aria-label="9つのアプリ（テンキーの並び）">
 {chr(10).join(cells)}
   </ol>
 </main>
 <section>
-  <h2>ページの一覧</h2>
-  <p class="lead">GitHub で公開しているページを、3.2秒の紹介動画で9つ並べました。動画かリンクを押すと、そのページが開きます。キーボードの 1〜9 でも選べます。</p>
+  <h2>アプリの一覧</h2>
+  <p class="lead">1 は Githito のイベント予定帳（X の投稿から予定を作るページ）。2〜9 は GitHub で公開されている、X や SNS を使うアプリです。動画かリンクを押すと、そのページが開きます。キーボードの 1〜9 でも選べます。</p>
+  <p class="lead">2〜9 の説明は {data['checked']} 時点の各リポジトリと公式サイトの紹介をもとにしています。どれも Githito が作ったものではありません。</p>
   <ul class="list">
 {chr(10).join(rows)}
   </ul>
